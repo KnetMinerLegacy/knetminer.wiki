@@ -1,11 +1,12 @@
 Welcome to the KnetMiner wiki!
 
-This wiki contains detailed information about the installation and development of KnetMiner, and how to set up a knowledge network using Ondex.
+This wiki contains detailed information about the installation and development of KnetMiner, and how to set up a knowledge network using an Ondex produced knowledge-network graph.
 
 ### Brief overview
 
-[Ondex](http://www.ondex.org/index.shtml) is a software application that allows users to use (biological) data from various sources to create graph-based knowledge networks. The data used is mostly in the form of gene-protein networks and additional information (such as GO-terms or homologies) for these proteins. Ondex represents genes or proteins in as concepts (aka nodes) that are connected by relations (aka edges) such as "encodes for", "cooccurs_with" and so on.
+KnetMiner effectively enables the visualisation and interaction of integrated biological data within an easy-to use, user-friendly, web-page environment. 
 
-Ondex itself is a GUI-based application but also has a terminal-based application called ondex-mini, which should be used for working with larger datasets.
+It utilises an [Ondex-knet-builder](https://github.com/Rothamsted/ondex-knet-builder/wiki) derived knowledge-network, in an _OXL_ format. Using KnetMiner, users can enter their search terms into the web pages search engine. The KnetMiner client will then send the search-terms to the KnetMiner Java server, which searches the _OXL_ for any concepts/nodes relating to the search terms. The search results are then aggregated and scored using a Lucene search. The server then sends the results back to the client, after which the client parses and represents them visually to the user. A snapshot of KnetMiners Network View is shown below:
 
-KnetMiner is a web application that represents Ondex-networks in a webpage for easier searching and browsing. KnetMiner consists of a client deployed using any web server. Users enter their search terms into the web page's search engine. The client then takes these search-terms and sends them to the KnetMiner server, which searches the Ondex network for any concepts/nodes relating to these terms. The search results are aggregated and scored using Lucene search. The server then sends the results back to the client, after which the client parses and represents them visually to the user. 
+
+
