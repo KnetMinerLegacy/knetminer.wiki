@@ -16,6 +16,7 @@ All endpoints consume/produce JSON and have content-type application/json. Note 
     PATCH /users/{id}/ (with JSON body) - update specific parts of a user, e.g. their password
     GET /users/ - list all users
     GET /users/{id}/ - retrieve specific user in full
+    GET /api/v1/me - retrieve users login details for KnetSpace, including what plan they are on
     
 **networks**
 
