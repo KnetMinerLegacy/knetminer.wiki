@@ -215,7 +215,7 @@ Before looking at the details about the Cypher traverser configuration, let's ta
 required for its queries. The traverser supports the Neo4j flavour of the Cypher language (but we could
 add support to other Open Cypher databases in future), however, there are some restrictions that are 
 required for a query to make sense in the context of semantic motifs. This is an example, about the
-pattern discussed in the [State Machine section][TODO] above:
+pattern discussed in the [State Machine section](#the-state-machine-traverser) above:
 
 ```haskell
 MATCH path = (gene_1:Gene)
@@ -264,7 +264,8 @@ We can take this example to talk about several rules:
 	split into the matching nodes `protein_10` and `protein_10b`. This works because there is no need for
 	them to match different nodes. Again, this is nothing more than Cypher applied to Knetminer knowledge
 	graphs.
-- As [explained above][TODO], the names to be used for node and relation types comes from our Ondex 
+- As [explained above](#the-data-model-for-the-knetminer-knowledge-graphs), the names to be used for node and
+  relation types comes from our Ondex 
   metadata vocabulary. This also lists the attributes you might find attached to nodes or relations. For
 	instance, this is an example of a pattern against text mining results, filtering by significance score:
 	
