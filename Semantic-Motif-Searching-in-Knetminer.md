@@ -1,5 +1,6 @@
 
 # Index
+- [Index](#index)
 - [Introduction](#introduction)
 - [The Data Model for the Knetminer Knowledge Graphs](#the-data-model-for-the-knetminer-knowledge-graphs)
 - [The State Machine Traverser](#the-state-machine-traverser)
@@ -270,8 +271,8 @@ We can take this example to talk about several rules:
 	
 	```haskell
   MATCH path = (gene:Gene) - [occ:occ_in] -> (pub:Publication)
-	WHERE toFloat ( occ.TFIDF ) > 20 AND WHERE gene.iri IN $startGeneIris
-	RETURN path
+  WHERE toFloat ( occ.TFIDF ) > 20 AND WHERE gene.iri IN $startGeneIris
+  RETURN path
 	```
   
 	Note that all attributed are stored as string, and hence functions like `toFloat()`. This is a current
