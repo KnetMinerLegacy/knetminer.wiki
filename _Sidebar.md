@@ -6,7 +6,7 @@
 
 ***
 [KnetMaps](https://github.com/Rothamsted/knetminer/wiki/6.-KnetMaps.js:-network-visualization)
-[Customising KnetMaps](https://github.com/Rothamsted/knetminer/wiki/7.-KnetMiner---Support-for-new-data-(concept)-types-in-KnetMaps)
+[KnetMaps Customisation](https://github.com/Rothamsted/knetminer/wiki/7.-KnetMiner---Support-for-new-data-(concept)-types-in-KnetMaps)
 
 ***
 [Travis](https://github.com/Rothamsted/knetminer/wiki/Deploying-and-Releasing-Knetminer-with-Travis)
