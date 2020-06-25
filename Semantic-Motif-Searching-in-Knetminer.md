@@ -1,6 +1,7 @@
 
 # Index
 - [Introduction](#introduction)
+- [The Data Model for the Knetminer Knowledge Graphs](#the-data-model-for-the-knetminer-knowledge-graphs)
 - [The State Machine Traverser](#the-state-machine-traverser)
 	- [How to configure the SM traverser in Knetminer.](#how-to-configure-the-sm-traverser-in-knetminer)
 	- [Performance tuning and trouble shooting](#performance-tuning-and-trouble-shooting)
@@ -44,7 +45,7 @@ document.
 [20]: https://github.com/Rothamsted/ondex-base/blob/master/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/AbstractGraphTraverser.java
 
 
-# The Data Model for the Knetminer Knowledge Graphs
+# The Data Model for the Knetminer Knowledge Graphs
 
 Both the graph traversers used in Knetminer (or any other traverser, for what matters) allows for the 
 definition of graph patterns by referring to the node type names and node link names used in the 
