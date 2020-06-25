@@ -1,5 +1,5 @@
 
-# Index
+# Index
 - [Introduction](#introduction)
 - [The State Machine Traverser](#the-state-machine-traverser)
 	- [How to configure the SM traverser in Knetminer.](#how-to-configure-the-sm-traverser-in-knetminer)
