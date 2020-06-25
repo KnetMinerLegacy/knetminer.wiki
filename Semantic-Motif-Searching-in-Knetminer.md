@@ -1,6 +1,5 @@
 
 # Index
-- [Index](#index)
 - [Introduction](#introduction)
 - [The Data Model for the Knetminer Knowledge Graphs](#the-data-model-for-the-knetminer-knowledge-graphs)
 - [The State Machine Traverser](#the-state-machine-traverser)
