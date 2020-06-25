@@ -269,9 +269,9 @@ We can take this example to talk about several rules:
 	instance, this is an example of a pattern against text mining results, filtering by significance score:
 	
 	```haskell
-	  MATCH path = (gene:Gene) - [occ:occ_in] -> (pub:Publication)
-		WHERE toFloat ( occ.TFIDF ) > 20 AND WHERE gene.iri IN $startGeneIris
-		RETURN path
+  MATCH path = (gene:Gene) - [occ:occ_in] -> (pub:Publication)
+	WHERE toFloat ( occ.TFIDF ) > 20 AND WHERE gene.iri IN $startGeneIris
+	RETURN path
 	```
   
 	Note that all attributed are stored as string, and hence functions like `toFloat()`. This is a current
