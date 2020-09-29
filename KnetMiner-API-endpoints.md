@@ -11,4 +11,4 @@ Further **details** available [here](https://docs.google.com/document/d/1KyZaBwq
 
 * network json - http://knetminer.rothamsted.ac.uk/wheatknet/network?keyword=dormancy&list=MFT
 
-* count keyword hits - https://knetminer.rothamsted.ac.uk/araknet/countHits?keyword=germination&list=
+* count keyword hits - https://knetminer.rothamsted.ac.uk/wheatknet/countHits?keyword=germination&list=
