@@ -2,13 +2,13 @@
 
 Further **details** available [here](https://docs.google.com/document/d/1KyZaBwq0uLnK9NIArIytRrI1CN6xZ5hkG21Nro1KyCo/).
 
-**Examples (for Wheat):**
-* interactive genepage - http://knetminer.rothamsted.ac.uk/wheatknet/genepage?list=MFT 
+**Examples:**
+* Wheat genepage - http://knetminer.rothamsted.ac.uk/wheatknet/genepage?list=MFT 
 
-* search - http://knetminer.rothamsted.ac.uk/riceknet/genome?list=ASR3,BADH1 (gene list search)
+* Rice search - http://knetminer.rothamsted.ac.uk/riceknet/genome?list=ASR3,BADH1 (gene list search)
 
-* search - http://knetminer.rothamsted.ac.uk/riceknet/genome?keyword=drought+OR+tolerance&list=ASR3,BADH1 (gene list + keyword search)
+* Rice - advanced search - http://knetminer.rothamsted.ac.uk/riceknet/genome?keyword=drought+OR+tolerance&list=ASR3,BADH1 (gene list + keyword search)
 
-* network json - http://knetminer.rothamsted.ac.uk/wheatknet/network?keyword=dormancy&list=MFT
+* Wheat knetwork json - http://knetminer.rothamsted.ac.uk/wheatknet/network?keyword=dormancy&list=MFT
 
-* count keyword hits - https://knetminer.rothamsted.ac.uk/wheatknet/countHits?keyword=germination&list=
+* count keyword hits (wheat) - https://knetminer.rothamsted.ac.uk/wheatknet/countHits?keyword=germination&list=
