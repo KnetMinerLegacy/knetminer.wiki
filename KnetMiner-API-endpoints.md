@@ -1,6 +1,6 @@
 **KnetMiner** itself is driven under-the-hood by a java **REST** API (using Spring autowiring), and various API endpoints that generate interactive knetworks (e.g., `genepage`) and JSON data (`genome`, `network`, `evidence`, etc. API endpoints). 
 
-Further **details** available [here](https://docs.google.com/document/d/1KyZaBwq0uLnK9NIArIytRrI1CN6xZ5hkG21Nro1KyCo/edit#).
+Further **details** available [here](https://docs.google.com/document/d/1KyZaBwq0uLnK9NIArIytRrI1CN6xZ5hkG21Nro1KyCo/).
 
 **Examples (for Wheat):**
 * interactive genepage - http://knetminer.rothamsted.ac.uk/wheatknet/genepage?list=MFT 
