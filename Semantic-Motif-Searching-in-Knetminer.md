@@ -70,7 +70,7 @@ types (concept classes in Ondex terms) and relation types which you want to hold
 
 For instance, this is what we use for the [arabidopsis dataset][40]
 
-<img src = "https://raw.githubusercontent.com/Rothamsted/knetminer/master/species/arabidopsis/ws/neo4j/state-machine-queries/state-machine.svg" alt = "Arabidopsis State Machine" height = "700" width = "900" >
+<img src = "https://raw.githubusercontent.com/Rothamsted/knetminer/master/datasets/arabidopsis/ws/neo4j/state-machine-queries/state-machine.svg" alt = "Arabidopsis State Machine" height = "700" width = "900" >
 
 Where we're saying, for example, that we want to match a gene with any trait that co-occurs (cooc_wi) 
 with the gene (in the sense of text mining occurrence), and both relations `Gene - cooc_wi -> Trait`
@@ -123,7 +123,7 @@ The format is very simple:
 	proteins encode genes), adding the flag would speed up things in case of problems.
 
 [30]: https://github.com/Rothamsted/ondex-base/blob/master/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/GraphTraverser.java
-[40]: https://github.com/Rothamsted/knetminer/blob/master/species/arabidopsis/ws/SemanticMotifs.txt
+[40]: https://github.com/Rothamsted/knetminer/blob/master/datasets/arabidopsis/ws/SemanticMotifs.txt
 
 
 
@@ -154,9 +154,9 @@ maven-settings.xml, see [this example][80].
 
 
 [50]: https://github.com/Rothamsted/knetminer/wiki/3.-Deploying-KnetMiner-with-Docker
-[60]: https://github.com/Rothamsted/knetminer/tree/master/species
-[70]: https://github.com/Rothamsted/knetminer/blob/master/common/aratiny/aratiny-ws/src/test/resources/knetminer-dataset/config/data-source.xml
-[80]: https://github.com/Rothamsted/knetminer/blob/master/common/aratiny/aratiny-ws/src/test/resources/knetminer-dataset/config/seed-genes-example.tsv
+[60]: https://github.com/Rothamsted/knetminer/tree/master/datasets
+[70]: https://github.com/Rothamsted/knetminer/blob/master/aratiny/aratiny-ws/src/test/resources/knetminer-dataset/config/data-source.xml
+[80]: https://github.com/Rothamsted/knetminer/blob/master/aratiny/aratiny-ws/src/test/resources/knetminer-dataset/config/seed-genes-example.tsv
 
 
 ## Performance tuning and trouble shooting
@@ -311,7 +311,7 @@ dataset configuration. Basics work like this:
 	where the Neo4j version of the Knetminer OXL is expected to be found. When working with Docker, most
 	of these parameters can be set via command line, see [the documentation][50].
 
-[100]: https://github.com/Rothamsted/knetminer/blob/master/common/aratiny/aratiny-ws/src/test/resources/knetminer-dataset/config/neo4j/config.xml
+[100]: https://github.com/Rothamsted/knetminer/blob/master/aratiny/aratiny-ws/src/test/resources/knetminer-dataset/config/neo4j/config.xml
 [110]: https://docs.spring.io/spring/docs/4.3.6.RELEASE/spring-framework-reference/html/xsd-configuration.html
 
 ## The State Machine Converter and visual renderer
