@@ -407,7 +407,7 @@ queries and re-initialise Knetminer with them, to obtain a performance report at
 The Knetminer running on the same server will now base its searches on the semantic motifs computed
 from te queries you passed it via the Cypher Debugger.  
 
-**WARNING**: if not already clear, this tool **destroys** the server-configured queries and re-generate
+**WARNING**: if not already clear, this tool **destroys** the server-configured queries and re-generates
 semantic motifs based on the new ones. If the latter are just a bunch of tests, likely, the resulting 
 Knetminer will not yield the results you expect. This also means that enabling the Cypher debugger
 on a production server is a **security threat**, since the corresponding web interface isn't protected at 
