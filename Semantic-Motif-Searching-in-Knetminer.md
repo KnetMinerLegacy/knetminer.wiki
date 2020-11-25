@@ -1,5 +1,6 @@
 
 # Index
+- [Index](#index)
 - [Introduction](#introduction)
 - [The Data Model for the Knetminer Knowledge Graphs](#the-data-model-for-the-knetminer-knowledge-graphs)
 - [The State Machine Traverser](#the-state-machine-traverser)
@@ -150,7 +151,7 @@ codes), that is used to pick the genes of your species of interest. Semantic mot
 genes during the Knetminer initialisation, in order to have pre-computed data to start searches from. 
 These are named 'seed genes'. As an alternative to using the specie ID to select them, you can define a 
 list of seed genes explicitly, by setting the property `knetminer.backend.seedGenesFile` in 
-maven-settings.xml, see [this example][80].
+`maven-settings.xml`, see [this example][80].
 
 
 [50]: https://github.com/Rothamsted/knetminer/wiki/3.-Deploying-KnetMiner-with-Docker

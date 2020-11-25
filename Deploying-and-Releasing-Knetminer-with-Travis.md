@@ -7,7 +7,7 @@ TODO, also mention the Jenkins part
 
 ## Releasing
 
-The Travis scrips are also able to manage the publication of a new release. Essentially, this runs the steps: 
+The Travis scripts are also able to manage the publication of a new release. Essentially, this runs the steps: 
 1. Set a new version for the Knetminer Maven project
 1. Maven-deploy with the project having the new version, which, as above, causes artifacts with the new release to be published on our [Maven artifactory repository][TODO]
 1. Build new Docker images, tag them with the new version and push the result to [DockerHub][TODO]
