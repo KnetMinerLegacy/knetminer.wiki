@@ -21,7 +21,7 @@
 
 Knetminer uses a combination of graph patterns and traditional search ranking techniques to estimate how genes are relevant to search words, which, of course, is used to rank and select the genes to show as a search result.
 
-Details are available [here][10]. We define a semantic motif a graph path (or a pattern matching a path) 
+Details are available in our [Knetminer paper][10]. We define a semantic motif a graph path (or a pattern matching a path) 
 from a gene to another entity in a Knetminer knowledge graph. An example (in an informal syntax):
 
 ```
@@ -42,7 +42,7 @@ you can choose which type of semantic motif search you want to use, and thus the
 pattern language, by defining the right traverser in a configuration file. Details are given in this 
 document.
 
-[10]: https://www.biorxiv.org/content/10.1101/2020.04.02.017004v2
+[10]: https://onlinelibrary.wiley.com/doi/10.1111/pbi.13583
 [20]: https://github.com/Rothamsted/ondex-base/blob/master/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/AbstractGraphTraverser.java
 
 
