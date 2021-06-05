@@ -10,4 +10,4 @@
 [KnetMaps Customisation](https://github.com/Rothamsted/knetminer/wiki/7.-KnetMiner---Support-for-new-data-(concept)-types-in-KnetMaps)  
 
 ***
-[Travis](https://github.com/Rothamsted/knetminer/wiki/Deploying-and-Releasing-Knetminer-with-Travis)  
+[Continuous Integration](https://github.com/Rothamsted/knetminer/wiki/Continuous-Integration-in-Knetminer)  
