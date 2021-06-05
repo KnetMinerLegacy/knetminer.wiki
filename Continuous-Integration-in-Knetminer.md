@@ -2,4 +2,4 @@ Knetminer and other related software are managed by means of Continuous Integrat
 
 The process is explained in this presentation:
 
-[<img src="ci-slideshare.png" width = '60%' />](https://www.slideshare.net/mbrandizi/continuos-integration-knetminer)
+[<img src="ci-slideshare.png" width = '50%' />](https://www.slideshare.net/mbrandizi/continuos-integration-knetminer)
