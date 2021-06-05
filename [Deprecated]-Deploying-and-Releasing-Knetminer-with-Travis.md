@@ -1,3 +1,7 @@
+# Deprecated!
+
+We migrated from Travis to GitHubActions. See [here](https://github.com/Rothamsted/knetminer/wiki/Continuous-Integration-in-Knetminer)
+
 ## Deploying Knetminer
 
 TODO, also mention the Jenkins part
