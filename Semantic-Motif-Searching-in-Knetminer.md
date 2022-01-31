@@ -119,7 +119,7 @@ The format is very simple:
 	calculating such a distance, the first gene counts 1, every following link or node counts 1. For 
 	instance, the distance of `protein1` in the path `gene0 -> encodes -> protein0 -> ortho -> protein1` is 
 	5. Based on that, every matched self-loop adds 2 to the count (the link plus the target node).
-- **WARNING!!!**: the parser for this format is very picky and requires to separate fields above with **tabular characters**.
+- **WARNING!!!**: the parser for this format is very picky and **requires to separate fields above with tabular characters**, **not spaces**.
   If you use spaces instead, you'll get a parse error. Moreover, you have to use the **exact number of tabs shown above**.
 - The optional flag 'd' is used to define directional transitions. Note that these are usually faster to 
   match. So, even if a directional transition isn't defined for `enc` (we don't expect data where 
