@@ -124,7 +124,7 @@ The format is very simple:
   match. So, even if a directional transition isn't defined for `enc` (we don't expect data where 
 	proteins encode genes), adding the flag would speed up things in case of problems.
 
-[30]: https://github.com/Rothamsted/ondex-base/blob/master/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/GraphTraverser.java
+[30]: https://github.com/Rothamsted/knetbuilder/blob/master/ondex-base/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/GraphTraverser.java
 [40]: https://github.com/Rothamsted/knetminer/blob/master/datasets/arabidopsis/ws/SemanticMotifs.txt
 
 
@@ -331,7 +331,7 @@ For the developers, the tool uses [this class][220], which can be invoked progra
 
 [200]: https://github.com/Rothamsted/knetminer-backend/blob/master/cypher-client/motif2cypher.sh
 [210]: https://github.com/Rothamsted/knetminer-backend
-[220]: https://github.com/Rothamsted/ondex-base/blob/master/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/flatfile/StateMachineDotExporter.java
+[220]: https://github.com/Rothamsted/knetbuilder/blob/master/ondex-base/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/flatfile/StateMachineDotExporter.java
 
 
 ## How to generate a Cypher database
