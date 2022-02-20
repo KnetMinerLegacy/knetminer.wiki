@@ -43,8 +43,7 @@ pattern language, by defining the right traverser in a configuration file. Detai
 document.
 
 [10]: https://onlinelibrary.wiley.com/doi/10.1111/pbi.13583
-[20]: https://github.com/Rothamsted/ondex-base/blob/master/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/AbstractGraphTraverser.java
-
+[20]: https://github.com/Rothamsted/knetbuilder/blob/master/ondex-base/core/algorithms/src/main/java/net/sourceforge/ondex/algorithm/graphquery/AbstractGraphTraverser.java
 
 # The Data Model for the Knetminer Knowledge Graphs
 
