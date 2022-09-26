@@ -1,3 +1,11 @@
+**DEPRECATED**: this page needs some revision:
+* For a few of the mentioned tools, we have upgraded the version we use
+* The text describes the building of libraries like [knetmaps.js][10] and [genomaps.js][20], which have local copies in the Knetminer codebase. This is poor code organisation and we're moving towards having those libraries managed and built in their respective repositories, with Knteminer linking them as dependencies and pulling their distribution files.
+
+[10]: https://github.com/Rothamsted/knetmaps.js
+[20]: https://github.com/Rothamsted/genomaps.js
+
+
 # To build/test locally:
 - Install Node.js (https://nodejs.org/en/download/) & NPM
 - Install Git (https://git-scm.com/)
