@@ -5,7 +5,7 @@ This page outlines the steps to use internally for manually testing the KnetMine
 
 ### Table of Contents
 #### Getting started
-- [Pre-requisites](#Pre-requisites)
+- [Pre-requisites](#Prerequisites)
 
 #### Various "Views" testing
 - [Gene View](#gene-view)
@@ -19,7 +19,7 @@ This page outlines the steps to use internally for manually testing the KnetMine
 
 [Return to Table of Contents](#table-of-contents)
 
-## Pre-requisites
+## Prerequisites
 Before starting the testing process, ensure that the following pre-requisites are met:
 - The latest version of the KnetMiner is cloned locally, and is running in your local browser (or on [Ci-Test](https://knetminer.com/ci-test/client/), if the test requires a larger dataset).
 - You have cleared your browser cache. Here are some guides for doing it quickly, since during development you may find yourself clearing it often: [Chrome](https://chrome.google.com/webstore/detail/clear-cache/cppjkneekbjaeellbfkmgnhonkkjfpdn?hl=en), [Firefox](https://addons.mozilla.org/en-GB/firefox/addon/clearcache/) or [Safari](https://www.macrumors.com/how-to/clear-safari-cache/).
