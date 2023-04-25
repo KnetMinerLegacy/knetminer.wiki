@@ -5,7 +5,7 @@ This page outlines the steps to use internally for manually testing the KnetMine
 
 ### Table of Contents
 #### Getting started
-- [Pre-requisites](#Prerequisites)
+- [Prerequisites](#Prerequisites)
 
 #### Various "Views" testing
 - [Gene View](#gene-view)
