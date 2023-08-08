@@ -66,4 +66,4 @@ Please, **ensure you've merged the branch before closure** (with a 'formal' comm
 
 Please, **do not leave too many branches opened for a long time**, please, **do not delete branches** when they aren't needed anymore, since keeping a historical record using the approach above is preferable and can be useful in future.
 
-[BR10]: http://stackoverflow.com/questions/10242924)
+[BR10]: http://stackoverflow.com/questions/10242924
