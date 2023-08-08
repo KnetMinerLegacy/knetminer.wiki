@@ -1,6 +1,6 @@
 **TODO**: many things to be added
 
-## SCM workflow: when to open branches, when and how to merge
+## SCM workflow: when to open branches, when and how to merge
 
 TODO
 
