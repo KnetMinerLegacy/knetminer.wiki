@@ -7,7 +7,7 @@ TODO
 
 ## Branches
 
-Please, **talk to involved developers** before pushing a new branch on a repository. We should avoid the proliferation of many branches, as well as confusing, untidy branch names. Same for tags.
+Please, **talk to involved developers** before pushing a new branch on a repository. We should avoid the proliferation of many branches and tags, as well as confusing, untidy and unclear branch/tag names.
 
 ### Naming branches
 
@@ -18,12 +18,17 @@ Please, **talk to involved developers** before pushing a new branch on a reposit
 
 **Good Examples**:
 
-```
-20220512-lucene-boost-experiment # Probably I'll work on this for one or a couple of days at most
-202308-spring-migration # Maybe it will require am month or longer, day omitted
-2021-java-9-migration # Will require months and won't be done again in 2021, month and day omitted
-20230731-table-sorting-fix-issue-27 # Branch related to a specific issue
-```
+* 20220512-lucene-boost-experiment: probably I'll work on this for one or a couple of days at most
+* 202308-spring-migration: maybe it will require am month or longer, day omitted
+* 2021-java-9-migration: will require months and won't be done again in 2021, month and day omitted
+* 20230731-table-sorting-fix-issue-27: branch related to a specific issue
+
+**Bad examples**
+
+* ui-gene-selector: prefix them with date markers
+* 202308-changes: which changes? It's too generic, not clear at all what it means
+* 202308-ui-changes: better, but still too generic
+* 20220418-my-tmp-code-rev: if it's temp and yours, then **don't push it to github**.
 
 ## Merging branches into main
 
