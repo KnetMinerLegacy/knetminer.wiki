@@ -38,5 +38,27 @@ In older versioning systems like SVN, it was possible to close a branch: ie, the
 
 This is useful to have a record of the repo evolution, to check what changes were introduced by eg, a feature branch, to keep the list of current branches short and possibly, to re-open an old branch.
 
+Since doesn't allow for closing branches, this has to be emulated, as [it is explained here][BR10]
 
-Please, **do not leave too many branches opened for a long time**, please, **do not delete branches** when no longer needed, since keeping a historical record via archive tags is preferable and can be useful in future.
+```bash
+# Create a tag in the archive/ namespace, referring to the same commit of the branch to close 
+# The same branch name is used, use always the same archive/ prefix
+git tag "archive/2023-example-branch" "2023-example-branch"
+
+# Delete the branch
+git branch --delete 2023-example-branch
+
+# Propagate everything from local to upstream (ie, github)
+git push origin --delete "2023-example-branch"
+git push --tags
+```
+
+This is **easy to do [with this script](git-archive-label.sh)**.
+
+The same approach (and the linked script) can be used to archive tags too and clean up the tag list.
+
+Please, **ensure you've merged the branch before closure** (with a 'formal' commit, see TODO).
+
+Please, **do not leave too many branches opened for a long time**, please, **do not delete branches** when they aren't needed anymore, since keeping a historical record using the approach above is preferable and can be useful in future.
+
+[BR10]: http://stackoverflow.com/questions/10242924)
