@@ -68,9 +68,9 @@ Historically, the so-called [state machine traverser (SM)][30] has been the firs
 Ondex project. This allows to define semantic motifs according to a graph of transitions between node 
 types (concept classes in Ondex terms) and relation types which you want to hold between nodes.
 
-For instance, this is what we use for the [arabidopsis dataset][40]
+For instance, this is what we use for the [cereals dataset][40]
 
-<img src = "https://raw.githubusercontent.com/Rothamsted/knetminer/master/datasets/arabidopsis/ws/neo4j/state-machine-queries/state-machine.svg" alt = "Arabidopsis State Machine" height = "700" width = "900" >
+<img src = "https://raw.githubusercontent.com/Rothamsted/knetminer/master/datasets/poaceae/config/neo4j/state-machine-queries/state-machine.svg" alt = "Cereals State Machine" height = "700" width = "900" >
 
 Where we're saying, for example, that we want to match a gene with any trait that co-occurs (cooc_wi) 
 with the gene (in the sense of text mining occurrence), and both relations `Gene - cooc_wi -> Trait`
@@ -134,30 +134,14 @@ The format is very simple:
 The SM configuration is part of the configuration required to setup a Knetminer instance, which is  
 [described in our wiki][50]. Our [pre-configured datasets][60] are examples of it.
 
-Details are:
+Among other things, in this file defines the list of NCBITax 
+specie codes that a dataset exposed to the application. By default, a traverser searches paths starting from genes in the dataset marked as belonging to one of these species ('seed genes').
 
-- In `maven-settings.xml`, leave the Maven property `knetminer.api.graphTraverserClass` empty, ie, don't 
-add it to your dataset-specific settings, which will inherit the default empty value. This corresponds to
-picking the default traverser class, `net.sourceforge.ondex.algorithm.graphquery.GraphTraverser`, which is
-the SM traverser. (so, defining it explicitly would achieve the same result). Note that the Maven 
-property is injected into the Knetminer configuration file that is generated from a [template][70].
-
-- Define the state machine for your dataset in the file `<dataset>/ws/SemanticMotifs.txt`, using the 
-format explained above. This is the path set in the [Knetminer configuration file][70]. An alternative to 
-this would be placing your own `data-source.xml` file in the dataset directory and define a different 
-path/name. Unless, you've special needs, we don't recommend it.
-
-- In `maven-settings.xml`, define the right `knetminer.specieTaxId` (comma-separated list of NCBITax 
-codes), that is used to pick the genes of your species of interest. Semantic motifs are applied to these 
-genes during the Knetminer initialisation, in order to have pre-computed data to start searches from. 
-These are named 'seed genes'. As an alternative to using the specie ID to select them, you can define a 
-list of seed genes explicitly, by setting the property `knetminer.backend.seedGenesFile` in 
-`maven-settings.xml`, see [this example][80].
+As an alternative (see the examples), you can define your own list of seed genes in a separated file, see [this example][80].
 
 
-[50]: https://github.com/Rothamsted/knetminer/wiki/3.-Deploying-KnetMiner-with-Docker
+[50]: https://github.com/Rothamsted/knetminer/wiki/3.-Deploying-KnetMiner-with-Docker#configuring-knetminer
 [60]: https://github.com/Rothamsted/knetminer/tree/master/datasets
-[70]: https://github.com/Rothamsted/knetminer/blob/master/aratiny/aratiny-ws/src/test/resources/knetminer-dataset/config/data-source.xml
 [80]: https://github.com/Rothamsted/knetminer/blob/master/aratiny/aratiny-ws/src/test/resources/knetminer-dataset/config/seed-genes-example.tsv
 
 
