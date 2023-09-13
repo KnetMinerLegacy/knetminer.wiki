@@ -243,13 +243,13 @@ Params:
   * `matchedInGeneList`++ if the gene is in `userGenes`
 * At the end:
   * `notMatchedInGeneList = userGenes.size - matchedInGeneList`
-	* `matchedNotInGeneList = startGenesSize - matchedInGeneList`
-	* `notMatchedNotInGeneList = genes2Concepts.size - matchedNotInGeneList - matchedInGeneList - notMatchedInGeneList`
+  * `matchedNotInGeneList = startGenesSize - matchedInGeneList`
+  * `notMatchedNotInGeneList = genes2Concepts.size - matchedNotInGeneList - matchedInGeneList - notMatchedInGeneList`
   * These are used for Fisher test, from which **pvalue** is computed
 * At the end:
   * returns the found concept
-	* returns the concept score as Lucene score
-	* returns pvalue as computed above (ie, Fisher test)
-	* returns `startGenesSize` (the no of SM genes associated to the concept)
-	* returns the matching user genes
-	* Sorts by pvalue, score and others
+  * returns the concept score as Lucene score
+  * returns pvalue as computed above (ie, Fisher test)
+  * returns `startGenesSize` (the no of SM genes associated to the concept)
+  * returns the matching user genes
+  * Sorts by pvalue, score and others
