@@ -136,3 +136,120 @@ You can get a decent dev-level intro of our code from here, especially if you op
 
 ### [REMOVED] /{ds}/evidencepage
 * Works similarly to genepage above
+
+
+
+# Code details
+
+## `SemanticMotifSearchMgr`
+
+* Map<ONDEXConcept, Float> scoredConcepts: the keyword-related concepts, got from Lucene
+  * Based on `SearchService.searchGeneRelatedConcepts()` (see below)
+
+* `SemanticMotifsSearchResult searchResult`
+  * `Uses SearchService.getScoredGenes ( scoredConcepts, this.taxId )` (see below)
+
+
+### `countLinkedGenes()`
+
+* Counts concepts in `scoredConcepts`, just using its size
+* Counts the genes linked to `scoredConcepts`
+  * For each concept:
+	  * Get genes in concept2Genes.get ( concept )
+    * Filter by taxId
+	* Eventually, count 
+
+
+## SearchService
+
+### `searchGeneRelatedConcepts()`
+
+**Case there is only a gene list**:
+
+(gene list is normalised)
+
+for each gene in gene list:
+  add genes2Concepts ( gene ) to the result, with score = 1
+
+**Case with keyword**
+* get the notQuery expression from keywords
+* Search concepts via Lucene, using keywords
+
+
+### `SemanticMotifsSearchResult getScoredGenes ( Map<ONDEXConcept, Float> scoredConcepts, taxId )`
+
+**`Map<Integer, Set<Integer>> gene2HitConcepts`**
+* For each concept in scoredConcepts:
+  * add concept2Genes.get ( concept )	 to result
+	* possibly, filter by taxId
+* Then, group by gene
+
+**`Map<ONDEXConcept, Double> scoredGeneCandidates`**
+* for each gene in `gene2HitConcepts`:
+  * for concept in `gene2HitConcepts.get ( gene )`  
+    * `luceneScore = scoredEvidenceConcepts.get ( concept )`
+	  * `igf = log ( genesCount / concepts2Gene.get ( concept ).size () )`
+    * `invGraphDist = 1 / genes2PathLens.get ( gene, concept )`
+		* `knetScore` = the three above combined
+	* Sum of `knetScore` for each concept is `knetScore ( gene )`
+* `scoredGeneCandidates` are sorted
+* The final `SemanticMotifsSearchResult` result contains:
+  * `geneId2RelatedConceptIds = gene2HitConcepts`
+	* `gene2Score = sorted scoredGeneCandidates`
+
+
+* `genesCount` is the total no of genes in the traverser seed, which belong to one
+  of the configured specie
+	  In Neo4j: needs to be stored?
+* `concepts2Gene.get ( concept ).size ()`, needs to be stored in Neo4j?
+* `genes2PathLens.get ( gene, concept )` in Neo4j, is in the gene/concept link
+
+
+## exportGeneTable()
+
+Params:
+
+```
+* List<ONDEXConcept> candidateGenes
+* Set<ONDEXConcept> userGenes
+* List<String> userQtlsStr
+* String listMode
+* SemanticMotifsSearchResult searchResult
+```
+
+* Best name function in ondex
+* The gene's evidences are got from `searchResult.getGeneId2RelatedConceptIds()`
+* The gene score is got from searchResult.getGene2Score ()
+* The graph distances are got from `genes2PathLengths` (SemMotif summaries)
+  * In Neo4j, gene/concept links
+
+
+## exportEvidenceTable()
+
+Params:
+
+```
+* String keywords // To be removed, not used
+* Map<ONDEXConcept, Float> foundConcepts
+* Set<ONDEXConcept> userGenes
+* List<String> userQtlsStr
+* boolean doSortResult
+```
+
+* score is summed up for each evidence concept using `foundConcepts`
+* For each concept, `conceptGenes` are fetched from `concepts2Genes`
+  * `startGenesSize` = `conceptGenes.size()`
+* For each gene in `conceptGenes`:
+  * `matchedInGeneList`++ if the gene is in `userGenes`
+* At the end:
+  * `notMatchedInGeneList = userGenes.size - matchedInGeneList`
+	* `matchedNotInGeneList = startGenesSize - matchedInGeneList`
+	* `notMatchedNotInGeneList = genes2Concepts.size - matchedNotInGeneList - matchedInGeneList - notMatchedInGeneList`
+  * These are used for Fisher test, from which **pvalue** is computed
+* At the end:
+  * returns the found concept
+	* returns the concept score as Lucene score
+	* returns pvalue as computed above (ie, Fisher test)
+	* returns `startGenesSize` (the no of SM genes associated to the concept)
+	* returns the matching user genes
+	* Sorts by pvalue, score and others
