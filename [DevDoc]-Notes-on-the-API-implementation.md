@@ -80,7 +80,7 @@ You can get a decent dev-level intro of our code from here, especially if you op
 * Served by `DatasetInfo DatasetInfoService.datasetInfo()`
 * Mostly based on the dataset section in the config YAML
 
-## /dataset-info/network-stats
+## /dataset-info/network-stats
 * Gets per-type topological information. Used by the 'Release notes' button
 * Served by `DatasetInfoService.networkStats()`
 * Based on the JSON file produced by `KnetMinerInitializer.exportGraphStats()`
