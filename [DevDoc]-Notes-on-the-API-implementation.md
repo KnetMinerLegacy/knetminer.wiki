@@ -75,6 +75,21 @@ You can get a decent dev-level intro of our code from here, especially if you op
 	* Uses the found paths to create the network view graph
 	* highlights paths and node labels based on the search keywords
 
+## /dataset-info
+* General info on the current dataset
+* Served by `DatasetInfo DatasetInfoService.datasetInfo()`
+* Mostly based on the dataset section in the config YAML
+
+## /dataset-info/network-stats
+* Gets per-type topological information. Used by the 'Release notes' button
+* Served by `DatasetInfoService.networkStats()`
+* Based on the JSON file produced by `KnetMinerInitializer.exportGraphStats()`
+* which mostly get data from the Semantic Motif summary data
+
+## /dataset-info/knetspace-url
+* Served by `DatasetInfoService.knetSpaceURL()`
+* Using a dedicated config variable
+
 
 ## [REMOVED] /evidencePath
 * @param keyword, used to extract an `evidenceOndexId`
@@ -83,7 +98,7 @@ You can get a decent dev-level intro of our code from here, especially if you op
 * No longer used, removed
 
 ## [REMOVED] /latestNetworkStats
-* Replaced by `/network-stats`, see [#657](https://github.com/Rothamsted/knetminer/issues/631)
+* Replaced by `/dataset-info/network-stats`, see [#657](https://github.com/Rothamsted/knetminer/issues/631)
 * Fetches stats on the whole dataset, 
   * which were computed by `ExportService.exportGraphStats()`
   * which was invoked by `OSP.initData()`
