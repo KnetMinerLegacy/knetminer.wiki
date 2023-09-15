@@ -76,21 +76,42 @@ You can get a decent dev-level intro of our code from here, especially if you op
 	* highlights paths and node labels based on the search keywords
 
 
-## /evidencePath
+## [REMOVED] /evidencePath
 * @param keyword, used to extract an `evidenceOndexId`
 * list: usual gene list (except QTL)
 * Similar to /network, see [#631](https://github.com/Rothamsted/knetminer/issues/631)
 * No longer used, removed
 
-## /latestNetworkStats
+## [REMOVED] /latestNetworkStats
+* Replaced by `/network-stats`, see [#657](https://github.com/Rothamsted/knetminer/issues/631)
 * Fetches stats on the whole dataset, 
   * which were computed by `ExportService.exportGraphStats()`
   * which was invoked by `OSP.initData()`
 
-## /ksHost
-* returns the KnetSpace host, set in the config
+## [REMOVED] /geneCount
+* Searches genes bases on user input (uses `KGUtils.filterGenesByAccessionKeywords()` as above)
+* Adds genes in QTL regions, as above+
+* Finds sem motifs and builds the subgraph
+* exports the subgraph to JSON
+* puts counts into the response
+* WTH?!?!?!?
+* No longer used, removed 
 
-## /dataSource
+### [REMOVED] /{ds}/genepage
+* Prepares data to perform a network view request
+* Then forwards to genepage.jsp (via MVC)
+* which will know how to invoke /network
+* We moved it to the client, where it belongs
+
+### [REMOVED] /{ds}/evidencepage
+* Works similarly to genepage above
+
+## [REMOVED] /ksHost
+* Replaced by `/dataset-info/knetspace-url`.
+* returns the KnetSpace host, set in the config.
+
+## [REMOVED] /dataSource
+* Replaced by `/dataset-info`.
 * Some general info. Very rubbish format, it puts JSON into a string, instead of the usual
   fields in the response class. The taxIds overwrite each other:
 	```java
@@ -117,25 +138,6 @@ You can get a decent dev-level intro of our code from here, especially if you op
 
 * It's also used in `showNetworkStats.js::fetchStats()`, but `dbVersion` only is fetched from
   the API out
-
-
-## [REMOVED] /geneCount
-* Searches genes bases on user input (uses `KGUtils.filterGenesByAccessionKeywords()` as above)
-* Adds genes in QTL regions, as above+
-* Finds sem motifs and builds the subgraph
-* exports the subgraph to JSON
-* puts counts into the response
-* WTH?!?!?!?
-* No longer used, removed 
-
-### [REMOVED] /{ds}/genepage
-* Prepares data to perform a network view request
-* Then forwards to genepage.jsp (via MVC)
-* which will know how to invoke /network
-* We moved it to the client, where it belongs
-
-### [REMOVED] /{ds}/evidencepage
-* Works similarly to genepage above
 
 
 
