@@ -142,7 +142,7 @@ git reset --hard dev-branch # dev-branch is bring into main, use a commit hash 
   
 At this point, you might also need to pull from main without cancelling the above again (eg, when you're rolling back changes coming from remote/upstream):
 
-``bash
+```bash
 git merge -s ours origin/main
 ```
 
@@ -190,7 +190,7 @@ git remote -v will show you the results
 
 When you do a fork, there is also an 'upstream' pointer, see [documentation about forks](http://help.github.com/fork-a-repo/).
 
-### Tags
+### Tags
   
 [Ref](http://learn.github.com/p/tagging.html)
 
@@ -202,13 +202,13 @@ When you do a fork, there is also an 'upstream' pointer, see [documentation abou
   * then issue: `git push --force origin :refs/tags/xxx`
 * Checkout a given tag: `git checkout tags/<tag_name>`
 
-## Deleting a tag or branch locally, after remote deletion
+### Deleting a tag or branch locally, after remote deletion
 
 Just do this for removing local branches that were deleted remotely: 
 
 `git fetch --prune`
 
-## Amending a Commit
+### Amending a Commit
 
 This is to change a commit message (eg, in case of typos):
 
