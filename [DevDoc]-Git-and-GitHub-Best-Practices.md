@@ -116,7 +116,40 @@ Please, **do not leave too many branches opened for a long time**, please, **do 
 
 [CL10]: http://stackoverflow.com/questions/10242924
 
+
 ## Useful git commands
+
+### Merge with "hard ours"
+
+`git merge --no-ff -s ours main`
+  
+Your local branch wins on all the differences, the commit history results in a merge, but nothing from main was actually taken.
+
+As explained above, this can be useful to mark an alignment that you made manually from main onto your local branch.
+
+This is different than `-X ours`, cause it doesn't look at all at dev, and takes our version only.
+
+### Merging with "hard theirs" and resetting a branch with a previous version
+
+This takes the remote branch and replaces the current one completely (**be careful**). This works the same for either the case when you're bringing the incoming branch into the current one, or when you want to completely roll back your current branch to a previous version/commit (that commit has the role of the incoming branch).
+
+The option `git -s recursive -Xtheirs` isn't enough for this, cause it doesn't pick all the remote changes. You need the following instead ([Ref](https://www.reddit.com/r/git/comments/bqx85v/how_do_i_overwrite_one_branch_with_another_branch/)):
+
+```bash
+git checkout main # assuming you want to do it on this
+git reset --hard dev-branch # dev-branch is bring into main, use a commit hash to rollback to that
+```
+  
+At this point, you might also need to pull from main without cancelling the above again (eg, when you're rolling back changes coming from remote/upstream):
+
+``bash
+git merge -s ours origin/main
+```
+
+Now, `git push`, and remember you'll lose the (remote) commits that changed the branch.
+
+As explained above, this is useful when merging back to main, **once the incoming branch has been aligned manually**.
+
 
 ### Creating a branch from local changes
 
@@ -139,6 +172,13 @@ git remote update
 git fetch
 ```
 
+Alternatively:
+
+```bash
+git fetch
+git checkout <branch>
+```
+
 ### Changing the remote pointer
 
 Your local git repo clone knows where the main repo is by means of the 'remote' commands:
@@ -150,81 +190,29 @@ git remote -v will show you the results
 
 When you do a fork, there is also an 'upstream' pointer, see [documentation about forks](http://help.github.com/fork-a-repo/).
 
-
-== Pulling a new branch ==
-
-git fetch
-git checkout <branch>
-
-
-== Tags == 
+### Tags
   
-  http://learn.github.com/p/tagging.html
+[Ref](http://learn.github.com/p/tagging.html)
 
-  List tags: git tag  
-  Add a tag: git tag -a 'v1.3.1' -m 'Version 1.3.1'
-  Push all, tags included (not done by default): git push --tags
+* List tags: `git tag`
+* Add a tag: `git tag -a 'v1.3.1' -m 'Version 1.3.1'`
+* Push all, tags included (not done by default): `git push --tags`
+* Delete a tag on the remote repository
+  * First delete it from the local repository: `git tag --delete xxx`
+  * then issue: `git push --force origin :refs/tags/xxx`
+* Checkout a given tag: `git checkout tags/<tag_name>`
 
-  Delete a tag on the remote repository
-    First delete it from the local repository: git tag --delete xxx
-    then issue: git push --force origin :refs/tags/xxx
- 
-  Checkout a given tag
-    checkout tags/<tag_name>
-
-
-
-== Merge with "hard ours" ==
-
-  git merge --no-ff -s ours dev-branch
-  
-This is different than -X ours, cause it doesn't look at all at dev, and takes our version only.
-
-
-== Merge with "hard theirs" == 
-
-The option git -s recursive -Xtheirs isn't enough, you need the following.
-
-* Ref: https://www.reddit.com/r/git/comments/bqx85v/how_do_i_overwrite_one_branch_with_another_branch/
-
-  git checkout <branch to reset>
-  git reset --hard <branch to bring into this one>
-  
-At this point, it's likely you also need to pull without cancelling the above again (if you're rolling back changes coming from remote/upstream):
-
-  git merge -s ours origin/<branch to reset>
-
-Now, push, and remember you'll lose the (remote) commits that changed the branch
-
-
-
-
-== Closing a branch ==
-
-There isn’t no such thing, but it can be simulated via conversion to tag:
-(http://stackoverflow.com/questions/10242924/how-to-close-a-branch-without-removing-it-from-history-in-git)
-
-git tag archive/<branchname> <branchname>
-git branch -d <branchname>
-git push origin --delete <branchname> # Propagate upstream
-git push --tags # pushes archive/*
-
-The branch will be deleted, and can be retrieved later by checking out the tag, and recreating the branch:
-
-git checkout archive/<branchname>
-git checkout -b new_branch_name
-
-
-== Deleting a tag or branch locally, after remote deletion ==
+## Deleting a tag or branch locally, after remote deletion
 
 Just do this for removing local branches that were deleted remotely: 
 
-git fetch --prune
+`git fetch --prune`
 
+## Amending a Commit
 
-== Amending a Commit ==
+This is to change a commit message (eg, in case of typos):
 
-  git commit --amend
+`git commit --amend`
 
-and then edit the old message.
-If the commit is already pushed, do a git push --force [branch]
+then, edit the old message.
+If the commit is already pushed, after that you need `git push --force [branch]`
