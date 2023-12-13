@@ -20,8 +20,6 @@ In a small team like KnetMiner, usually something as simple as the following wor
 * Similarly, before pushing a round of changes you wrote, **do a git pull again** and, if necessary, check how things were merged and **verify the result** (build, test), before pushing.
   * When in doubt (ie, you see commits on the main branch via github/web), you can do a 'git fetch' first, compare your changes to the remote changes that the fetch operation downloaded in a separated branch, and then merge yours with the latter. 'git pull' is actually the combination of fetch and then merge to the current branch. The fetch operation align a separated branch (eg, `refs/main`) which keeps track of the corresponding one in github. See the git/github documentation for details.
  
-
-
 [WF10]: https://nvie.com/posts/a-successful-git-branching-model/
 [WF20]: https://medium.com/@patrickporto/4-branching-workflows-for-git-30d0aaee7bf
 
@@ -44,7 +42,25 @@ Please, **talk to involved developers** before pushing a new branch on a reposit
   * There might be exceptions, eg, you're making such radical changes, that such frequent alignment isn't easy to do
 
 * Do such alignment **before merging back to main** and **verify it** (build, test, manual tests of UIs, etc). Possibly, at the time you want to merge things back to main, ask other developers to stop pushing for a moment (eg, a few hours)
- 
+
+### Aligning from main to your branch (and vice versa)
+
+I do this by using an IDE or equivalent (eg, Eclipse, IntelliJ). An IDE allows you to inspect differences between your (say, current) branch and another branch like 'main'. They also allow you to selectively bring differences in the remote branch (say, main) into your current one, at different levels (single rows of a file, a whole file, an entire directory). So, you can have a high degree of control on what you merge and how you change the working copy of your current branch.
+
+You can do that before the final merge of your own branch into main. You can do that in two steps:  
+1. Commit the changes you have made to re-align your local branch to the main one. At this point, your branch should be exactly like the main 
+1. Build, test, test and test
+1. Do what I call a 'formal merge', that is: do a 'git merge' while working in your branch, by using the 'ours' mode, ie, telling git that, in case of differences/conflicts, the valid version is the one in the current (your) branch (see below for details on how to do that with git). In practice, you're keeping your branch as you have modified it in the previous steps (eg, manual merge using the IDE) and the merge operation doesn't actually make any changes (to your branch), but **it marks the git history** in a useful way: by telling you did an alignment (this is clearly visible in the log graph)
+
+### Merging back to the main branch
+
+When your feature/bugfix/whatever is ready, ie, **after you have done the steps above**, you can merge it back to the main branch. This can be done this way: 
+
+1. Switch to the main branch
+1. **Ensure no further commits were pushed to the main repo**
+1. Do a merge from your to-be-merged branch into main (the current branch), and do it in 'theirs' mode (see git commands below). In other words, previously you have aligned your branch to main, now you're bringing those changes and updates back to main, so the valid branch is yours
+1. Build, test, test and test
+1. Push 
 
 ### Naming branches
 
@@ -67,11 +83,6 @@ Please, **talk to involved developers** before pushing a new branch on a reposit
 * 202308-ui-changes: better, but still too generic
 * 20220418-my-tmp-code-rev: if it's temp and yours, then **don't push it to github**.
 
-## Merging branches into main
-
-TODO
-
-
 ## "Closing" branches
 
 Please, **do the following 'closing operations'** when you think the work on a given branch is concluded, at least for the time being (as you'll see, a branch can be re-opened if needed). 
@@ -80,7 +91,7 @@ In older versioning systems like SVN, it was possible to close a branch: ie, the
 
 This is useful to have a record of the repo evolution, to check what changes were introduced by eg, a feature branch, to keep the list of current branches short and possibly, to re-open an old branch.
 
-Since doesn't allow for closing branches, this has to be emulated, as [it is explained here][BR10]
+Since doesn't allow for closing branches, this has to be emulated, as [it is explained here][CL10]
 
 ```bash
 # Create a tag in the archive/ namespace, referring to the same commit of the branch to close 
@@ -103,4 +114,117 @@ Please, **ensure you've merged the branch before closure** (with a 'formal' comm
 
 Please, **do not leave too many branches opened for a long time**, please, **do not delete branches** when they aren't needed anymore, since keeping a historical record using the approach above is preferable and can be useful in future.
 
-[BR10]: http://stackoverflow.com/questions/10242924
+[CL10]: http://stackoverflow.com/questions/10242924
+
+## Useful git commands
+
+### Creating a branch from local changes
+
+`git switch -c <new-branch>`
+
+Your working tree modifications are committed into the new branch
+
+### Downloading a branch from remote
+
+`git checkout -b experimental origin/experimental`
+
+The remote branch is copied onto the local 'experimental' branch. Remember that a git clone contains both 'experimental' (where you will work locally) and origin/experimental (a mirror of the remote/github) branch.
+
+[Source](http://stackoverflow.com/questions/67699/how-do-i-clone-all-remote-branches-with-git)
+
+This might not work, when the branch is recent, try this before:
+
+```bash
+git remote update
+git fetch
+```
+
+### Changing the remote pointer
+
+Your local git repo clone knows where the main repo is by means of the 'remote' commands:
+
+```bash
+git remote set-url origin https://github.com/user/repo2.git
+git remote -v will show you the results
+```
+
+When you do a fork, there is also an 'upstream' pointer, see [documentation about forks](http://help.github.com/fork-a-repo/).
+
+
+== Pulling a new branch ==
+
+git fetch
+git checkout <branch>
+
+
+== Tags == 
+  
+  http://learn.github.com/p/tagging.html
+
+  List tags: git tag  
+  Add a tag: git tag -a 'v1.3.1' -m 'Version 1.3.1'
+  Push all, tags included (not done by default): git push --tags
+
+  Delete a tag on the remote repository
+    First delete it from the local repository: git tag --delete xxx
+    then issue: git push --force origin :refs/tags/xxx
+ 
+  Checkout a given tag
+    checkout tags/<tag_name>
+
+
+
+== Merge with "hard ours" ==
+
+  git merge --no-ff -s ours dev-branch
+  
+This is different than -X ours, cause it doesn't look at all at dev, and takes our version only.
+
+
+== Merge with "hard theirs" == 
+
+The option git -s recursive -Xtheirs isn't enough, you need the following.
+
+* Ref: https://www.reddit.com/r/git/comments/bqx85v/how_do_i_overwrite_one_branch_with_another_branch/
+
+  git checkout <branch to reset>
+  git reset --hard <branch to bring into this one>
+  
+At this point, it's likely you also need to pull without cancelling the above again (if you're rolling back changes coming from remote/upstream):
+
+  git merge -s ours origin/<branch to reset>
+
+Now, push, and remember you'll lose the (remote) commits that changed the branch
+
+
+
+
+== Closing a branch ==
+
+There isn’t no such thing, but it can be simulated via conversion to tag:
+(http://stackoverflow.com/questions/10242924/how-to-close-a-branch-without-removing-it-from-history-in-git)
+
+git tag archive/<branchname> <branchname>
+git branch -d <branchname>
+git push origin --delete <branchname> # Propagate upstream
+git push --tags # pushes archive/*
+
+The branch will be deleted, and can be retrieved later by checking out the tag, and recreating the branch:
+
+git checkout archive/<branchname>
+git checkout -b new_branch_name
+
+
+== Deleting a tag or branch locally, after remote deletion ==
+
+Just do this for removing local branches that were deleted remotely: 
+
+git fetch --prune
+
+
+== Amending a Commit ==
+
+  git commit --amend
+
+and then edit the old message.
+If the commit is already pushed, do a git push --force [branch]
