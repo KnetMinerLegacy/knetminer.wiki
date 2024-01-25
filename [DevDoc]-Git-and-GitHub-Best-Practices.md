@@ -179,7 +179,7 @@ git fetch
 git checkout <branch>
 ```
 
-### Changing the remote pointer
+### Changing the remote pointer
 
 Your local git repo clone knows where the main repo is by means of the 'remote' commands:
 
@@ -202,7 +202,7 @@ When you do a fork, there is also an 'upstream' pointer, see [documentation abou
   * then issue: `git push --force origin :refs/tags/xxx`
 * Checkout a given tag: `git checkout tags/<tag_name>`
 
-### Deleting a tag or branch locally, after remote deletion
+### Deleting a tag or branch locally, after remote deletion
 
 Just do this for removing local branches that were deleted remotely: 
 
