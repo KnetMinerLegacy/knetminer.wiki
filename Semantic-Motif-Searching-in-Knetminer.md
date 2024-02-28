@@ -183,7 +183,7 @@ produced by Ondex) is converted to a Neo4j database and such Neo4j database is m
 Cypher as a language to define semantic motifs is more expressive and offer more advanced constructs.  
 
 The queries can initially be tried straight in the [Neo4j browser][70], either from your own Neo4j
-instance (see below), or using [the endpoints we provide][80] for some datasets. KnetMiner cypher queries can be found [here](https://github.com/Rothamsted/knetminer/blob/master/datasets/wheat-beta/ws/cypher-queries.txt).
+instance (see below), or using [the endpoints we provide][80] for some datasets. KnetMiner cypher queries can be found [here](https://github.com/Rothamsted/knetminer/blob/master/datasets/poaceae/config/neo4j/semantic-motif-queries.txt).
 
 Note that the Neo4j database used by the Cypher traverser doesn't replace the OXL file that Knetminer
 uses for most of its operations. The two have to be aligned, the Neo4j database has to be generated
